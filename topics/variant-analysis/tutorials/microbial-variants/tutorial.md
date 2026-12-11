@@ -26,6 +26,8 @@ contributions:
     - annasyme
     - slugger70
     - tseemann
+  editing:
+    - tflowers15
   funding:
     - unimelb
     - melbournebioinformatics
@@ -105,26 +107,27 @@ The files we will be using are:
 
 We will now run the Snippy tool on our reads, comparing it to the reference.
 
-Snippy is a tool for rapid bacterial SNP calling and core genome alignments. Snippy finds SNPs between a haploid reference genome and your NGS sequence reads. It will find both substitutions (snps) and insertions/deletions (indels).
+{% tool Snippy %} is a tool for rapid bacterial SNP calling and core genome alignments. {% tool Snippy %} finds SNPs between a haploid reference genome and your NGS sequence reads. It will find both substitutions (snps) and insertions/deletions (indels).
 
-If we give Snippy an annotated reference, it will silently run a tool called SnpEff which will figure out the effect of any changes on the genes and other features. If we just give Snippy the reference sequence alone without the annotations, it will not run SnpEff.
+If we give {% tool Snippy %} an annotated reference, it will silently run a tool called {% tool SnpEff %} which will figure out the effect of any changes on the genes and other features. If we just give {% tool Snippy %} the reference sequence alone without the annotations, it will not run {% tool SnpEff %}.
 
 We have an annotated reference and so will use it in this case.
 
 > <hands-on-title>Run Snippy</hands-on-title>
 >
-> 1. **Snippy** {% icon tool %} with the following parameters
->   - "Reference File" to the `wildtype.gbk` file (if the genbank file is not selectable, make sure to change its datatype to 'genbank')
->   - "Single or Paired-end reads" to `Paired`
->   - "Select first set of reads" to `mutant_R1.fastq`
->   - "Select second set of reads" to `mutant_R2.fastq`
+> 1. {% tool [`Snippy`](toolshed.g2.bx.psu.edu/repos/iuc/snippy/snippy/4.6.0+galaxy2) %} with the following parameters:
+>   - *"Will you select a reference genome from your history or use a built-in index?"*: `Use a genome from history and build index`
+>       - *"Use the following dataset as the reference sequence"*: `wildtype.gbk` (if the genbank file is not selectable, make sure to change its datatype to 'genbank')
+>   - *"Input type"*: `Paired end reads`
+>       - *"Select first set of reads"*: `mutant_R1.fastq`
+>       - *"Select second set of reads"*: `mutant_R2.fastq`
 >   - Select all outputs
 >
 {: .hands_on}
 
 # Examine Snippy output
 
-Snippy has taken the reads, mapped them against the reference using BWA MEM, looked through the resulting BAM file and found differences using some fancy Bayesian statistics (Freebayes), filtered the differences for sensibility and finally checked what effect these differences will have on the predicted genes and other features in the genome.
+{% tool Snippy %} has taken the reads, mapped them against the reference using BWA MEM, looked through the resulting BAM file and found differences using some fancy Bayesian statistics ({% tool Freebayes %}), filtered the differences for sensibility and finally checked what effect these differences will have on the predicted genes and other features in the genome.
 
 It produces quite a bit of output, there can be up to 10 output files.
 
@@ -180,7 +183,7 @@ Wildtype    190866  del GTT GT  GT:18 GTT:0 CDS -   28/1356 10/451  frameshift_v
 
 # View Snippy output in JBrowse
 
-We could go through all of the variants like this and read them out of a text table, but this is onerous and doesn't really give the context of the changes very well. It would be much nicer to have a visualisation of the SNPs and the other relevant data. In Galaxy we can use a tool called JBrowse.
+We could go through all of the variants like this and read them out of a text table, but this is onerous and doesn't really give the context of the changes very well. It would be much nicer to have a visualisation of the SNPs and the other relevant data. In Galaxy we can use a tool called {% tool JBrowse %}.
 
 > <hands-on-title>Run JBrowse</hands-on-title>
 >
@@ -255,4 +258,4 @@ A new dataset will be created in your history, containing the JBrowse interactiv
 
 # Conclusion
 
-By running a tool such as Snippy on your read files and reference genome, we can find where the biologically important changes between genomes of different strains occur and perhaps what they mean to the phenotype.
+By running a tool such as {% tool Snippy %} on your read files and reference genome, we can find where the biologically important changes between genomes of different strains occur and perhaps what they mean to the phenotype.
